@@ -1,41 +1,64 @@
-<<<<<<< HEAD
-# Teamly Flutter
+# Teamly Flutter 🚀
 
-Starter mobile app for migrating Teamly from React to Flutter.
+> **Aplikasi mobile Teamly untuk kolaborasi dan manajemen tugas kelompok mahasiswa berbasis AI.**
 
-## Included
-- Material 3 UI and bottom navigation
-- Login and register screens (UI starter)
-- Dashboard, projects, tasks, team, and AI assistant screens
-- Dio API client and secure token storage
-- Riverpod and GoRouter setup
-- Example API service methods
+Teamly membantu kelompok mahasiswa merumuskan ide proyek, membagi pekerjaan, memantau progres, dan berkolaborasi. Folder ini berisi aplikasi mobile Flutter yang terhubung ke backend Teamly; backend menangani API, layanan AI, dan notifikasi email.
 
-## Run
-1. Install Flutter SDK.
-2. Run `flutter pub get`.
-3. Update `lib/core/config/app_config.dart` with your FastAPI base URL.
-4. Run `flutter run`.
+## ✨ Fitur
 
-## Backend connection
-The app expects the existing FastAPI backend. Confirm actual routes, request bodies,
-response schemas, and authentication format against the backend source before enabling
-production calls. The API methods in this starter are examples based on the documented
-Teamly routes and may need adjustment.
+- **Generator ide proyek** untuk membantu menyusun konsep dan ruang lingkup tugas.
+- **Dashboard** untuk melihat ringkasan progres proyek dan tugas.
+- **Manajemen tugas** untuk mengatur pekerjaan dan memantau statusnya.
+- **Kolaborasi tim** untuk melihat proyek dan anggota kelompok.
+- **Login, registrasi, dan profil** untuk pengalaman pengguna Teamly.
+- **Penyimpanan lokal** untuk mendukung data workspace dan penggunaan aplikasi.
+- **Asisten AI** yang terhubung melalui backend Teamly.
 
-For Android emulator, a common local API address is `http://10.0.2.2:8000`.
-For a physical device, use your computer's LAN IP address and ensure both devices
-are on the same network.
+## 🛠️ Teknologi
 
-## Important
-This is a Flutter starter/migration scaffold, not a verified one-to-one port of every
-feature in the original repository. The original GitHub source could not be cloned in
-this session, so backend compatibility has not been tested. Email and Gemini secrets
-must remain on the FastAPI backend, never inside the Flutter app.
-=======
-# Kelompok-6_Kelas-C_pemrograman_mobile
-## Anggota Kelompok
-1. Andi Allisya Michiko Rezkysia - D121241027 - @allisyamichiko
-2. Muh. Revan Almer Alphared - D121241018 - @maximoff616
-3. Nahdah Fauziah Chaidir - D121241099 - @nahdahchaidir
->>>>>>> origin/Teamly-flutter
+| Komponen | Teknologi |
+|---|---|
+| Aplikasi mobile | Flutter, Dart |
+| State management | Riverpod |
+| Navigasi | GoRouter |
+| Komunikasi API | Dio |
+| Penyimpanan lokal | SQLite (`sqflite`) |
+| Penyimpanan token | `flutter_secure_storage` |
+| Backend | FastAPI (dijalankan terpisah) |
+
+## 🚀 Menjalankan aplikasi
+
+Pastikan Flutter SDK sudah terpasang dan backend FastAPI Teamly aktif.
+
+```bash
+flutter pub get
+flutter run
+```
+
+Secara default, aplikasi menggunakan `http://10.0.2.2:8000` pada Android emulator dan `http://localhost:8000` pada platform lain. Untuk mengganti alamat backend, jalankan dengan `API_BASE_URL`:
+
+```bash
+flutter run --dart-define=API_BASE_URL=http://ALAMAT-BACKEND:8000
+```
+
+Untuk perangkat Android fisik, ganti `ALAMAT-BACKEND` dengan alamat IP komputer pada jaringan lokal yang sama. Pastikan backend dapat dijangkau dari perangkat tersebut.
+
+Panduan konfigurasi backend, termasuk Gmail SMTP dan Gemini API, tersedia di README utama repository Teamly. Jangan menyimpan kata sandi, API key, atau rahasia backend di dalam aplikasi Flutter.
+
+## 📱 Build Android
+
+```bash
+flutter build apk
+```
+
+APK hasil build tersedia di `build/app/outputs/flutter-apk/`.
+
+## 🧪 Pengujian
+
+```bash
+flutter test
+```
+
+## 👥 Tim Pengembang
+
+Dikembangkan oleh **Kelompok 6 — Kelas C Pemrograman Mobile**.
