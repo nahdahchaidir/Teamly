@@ -17,3 +17,6 @@ build/
 /.flutter-plugins-dependencies
 *.iml
 .DS_Store
+
+# Generated Android Gradle state
+android/.kotlin/
