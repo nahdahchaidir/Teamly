@@ -4,7 +4,7 @@
 
 Teamly dirancang khusus untuk membantu mahasiswa dalam merumuskan konsep tugas kuliah dari nol, membagi beban kerja secara adil, memantau alur pengerjaan sprint tugas kelompok, hingga bertukar feedback secara intensif melalui chat dan notifikasi email otomatis.
 
-## ✨ Fitur Unggulan
+## Fitur Unggulan
 
 ### 1. Temukan Ide (AI Project Generator)
 
@@ -38,7 +38,7 @@ Papan Kanban membantu anggota mengikuti perjalanan tugas dari awal sampai selesa
 
 Backend Teamly dapat mengirim notifikasi email saat tugas dibuat atau diperbarui, serta mendukung pengiriman detail tugas secara manual. Pengiriman email memerlukan konfigurasi Gmail SMTP di backend.
 
-### 4. 👥 Kolaborasi dan Manajemen Tim
+### 4. Kolaborasi dan Manajemen Tim
 
 Fitur kolaborasi membantu mengelola anggota dan peran di setiap project, dengan **Project Leader** dan **Member** sebagai peran utama.
 
