@@ -1,8 +1,8 @@
 # Teamly Flutter 🚀
 
-> **Platform kolaborasi dan manajemen tugas kelompok mahasiswa berbasis AI, kini dalam aplikasi mobile Flutter.**
+> **Platform Kolaborasi & Manajemen Tugas Kelompok Mahasiswa Berbasis AI Dilengkapi Generator Ide Cerdas, Papan Kanban Terintegrasi Email Gmail, Ruang Chat Feedback, dan Dukungan Mobile Android Native.**
 
-Teamly membantu mahasiswa merumuskan ide tugas kuliah, membagi pekerjaan, memantau progres sprint, dan berkolaborasi dalam satu workspace. README ini mengikuti gambaran produk pada [README branch `Teamly`](https://github.com/nahdahchaidir/Teamly/blob/Teamly/README.md), dengan teknologi dan panduan yang disesuaikan untuk aplikasi Flutter di repository ini.
+Teamly dirancang khusus untuk membantu mahasiswa dalam merumuskan konsep tugas kuliah dari nol, membagi beban kerja secara adil, memantau alur pengerjaan sprint tugas kelompok, hingga bertukar feedback secara intensif melalui chat dan notifikasi email otomatis.
 
 ## ✨ Fitur Unggulan
 
