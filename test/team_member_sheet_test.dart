@@ -42,6 +42,11 @@ class _MemoryTeamlyLocalDatabase implements TeamlyLocalDatabase {
   Future<UserModel?> getDemoAccount(String email) async => null;
 
   @override
+  Future<UserModel?> authenticateDemoAccount(
+          String email, String password) async =>
+      null;
+
+  @override
   Future<UserModel?> authenticateLocalAccount(
           String email, String password) async =>
       null;

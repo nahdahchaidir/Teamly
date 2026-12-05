@@ -14,7 +14,8 @@ class TasksScreen extends ConsumerStatefulWidget {
   ConsumerState<TasksScreen> createState() => _TasksScreenState();
 }
 
-class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProviderStateMixin {
+class _TasksScreenState extends ConsumerState<TasksScreen>
+    with SingleTickerProviderStateMixin {
   String _activeView = 'board'; // 'board' | 'list' | 'docs'
   String _search = '';
   String _priorityFilter = 'all';
@@ -54,7 +55,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
           t.description.toLowerCase().contains(q) ||
           t.assigneeName.toLowerCase().contains(q) ||
           t.issueKey.toLowerCase().contains(q);
-      final matchPrio = _priorityFilter == 'all' || t.priority == _priorityFilter;
+      final matchPrio =
+          _priorityFilter == 'all' || t.priority == _priorityFilter;
       return matchQ && matchPrio;
     }).toList();
 
@@ -79,7 +81,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
             ),
             const Text(
               'Manajemen Tugas & Progres Tim',
-              style: TextStyle(fontSize: 11, color: AppTheme.muted, fontWeight: FontWeight.w500),
+              style: TextStyle(
+                  fontSize: 11,
+                  color: AppTheme.muted,
+                  fontWeight: FontWeight.w500),
             ),
           ],
         ),
@@ -98,7 +103,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                   gradient: AppTheme.primaryGradient,
                   borderRadius: BorderRadius.circular(8),
                 ),
-                child: const Icon(Icons.add_rounded, color: Colors.white, size: 18),
+                child: const Icon(Icons.add_rounded,
+                    color: Colors.white, size: 18),
               ),
             ),
           const SizedBox(width: 8),
@@ -136,7 +142,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
         child: Row(
           children: [
             _buildSwitchItem('board', Icons.view_kanban_outlined, 'Papan'),
-            _buildSwitchItem('list', Icons.format_list_bulleted_rounded, 'Daftar'),
+            _buildSwitchItem(
+                'list', Icons.format_list_bulleted_rounded, 'Daftar'),
             _buildSwitchItem('docs', Icons.description_outlined, 'Dokumen'),
           ],
         ),
@@ -208,7 +215,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                 decoration: const InputDecoration(
                   hintText: 'Cari tugas atau kode (KAN-1)...',
                   hintStyle: TextStyle(color: AppTheme.subtle, fontSize: 13),
-                  prefixIcon: Icon(Icons.search_rounded, size: 18, color: AppTheme.muted),
+                  prefixIcon: Icon(Icons.search_rounded,
+                      size: 18, color: AppTheme.muted),
                   border: InputBorder.none,
                   enabledBorder: InputBorder.none,
                   focusedBorder: InputBorder.none,
@@ -224,7 +232,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
             initialValue: _priorityFilter,
             onSelected: (val) => setState(() => _priorityFilter = val),
             color: AppTheme.surface,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
             itemBuilder: (context) => const [
               PopupMenuItem(value: 'all', child: Text('Semua Prioritas')),
               PopupMenuItem(value: 'high', child: Text('Prioritas Tinggi')),
@@ -235,10 +244,14 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
               height: 38,
               padding: const EdgeInsets.symmetric(horizontal: 10),
               decoration: BoxDecoration(
-                color: _priorityFilter != 'all' ? AppTheme.primaryLight : AppTheme.canvas,
+                color: _priorityFilter != 'all'
+                    ? AppTheme.primaryLight
+                    : AppTheme.canvas,
                 borderRadius: BorderRadius.circular(10),
                 border: Border.all(
-                  color: _priorityFilter != 'all' ? AppTheme.primaryBorder : AppTheme.borderStrong,
+                  color: _priorityFilter != 'all'
+                      ? AppTheme.primaryBorder
+                      : AppTheme.borderStrong,
                 ),
               ),
               child: Row(
@@ -246,7 +259,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                   Icon(
                     Icons.filter_list_rounded,
                     size: 16,
-                    color: _priorityFilter != 'all' ? AppTheme.primary : AppTheme.muted,
+                    color: _priorityFilter != 'all'
+                        ? AppTheme.primary
+                        : AppTheme.muted,
                   ),
                   const SizedBox(width: 4),
                   Text(
@@ -254,11 +269,15 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                         ? 'Filter'
                         : (_priorityFilter == 'high'
                             ? 'Tinggi'
-                            : (_priorityFilter == 'medium' ? 'Sedang' : 'Rendah')),
+                            : (_priorityFilter == 'medium'
+                                ? 'Sedang'
+                                : 'Rendah')),
                     style: TextStyle(
                       fontSize: 12,
                       fontWeight: FontWeight.w600,
-                      color: _priorityFilter != 'all' ? AppTheme.primaryDark : AppTheme.ink,
+                      color: _priorityFilter != 'all'
+                          ? AppTheme.primaryDark
+                          : AppTheme.ink,
                     ),
                   ),
                 ],
@@ -270,7 +289,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
     );
   }
 
-  Widget _buildBoardView(BuildContext context, WidgetRef ref, List<TaskModel> tasks) {
+  Widget _buildBoardView(
+      BuildContext context, WidgetRef ref, List<TaskModel> tasks) {
     return Column(
       children: [
         // Horizontal Column Indicators (Swipe or Tap)
@@ -296,9 +316,12 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                   },
                   child: Container(
                     margin: const EdgeInsets.only(right: 8),
-                    padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
                     decoration: BoxDecoration(
-                      color: isSelected ? col.$3.withValues(alpha: 0.12) : AppTheme.canvas,
+                      color: isSelected
+                          ? col.$3.withValues(alpha: 0.12)
+                          : AppTheme.canvas,
                       borderRadius: BorderRadius.circular(20),
                       border: Border.all(
                         color: isSelected ? col.$3 : AppTheme.borderSubtle,
@@ -308,19 +331,23 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Icon(col.$4, size: 14, color: isSelected ? col.$3 : AppTheme.muted),
+                        Icon(col.$4,
+                            size: 14,
+                            color: isSelected ? col.$3 : AppTheme.muted),
                         const SizedBox(width: 6),
                         Text(
                           col.$2,
                           style: TextStyle(
                             fontSize: 12,
-                            fontWeight: isSelected ? FontWeight.w700 : FontWeight.w600,
+                            fontWeight:
+                                isSelected ? FontWeight.w700 : FontWeight.w600,
                             color: isSelected ? col.$3 : AppTheme.muted,
                           ),
                         ),
                         const SizedBox(width: 6),
                         Container(
-                          padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 1),
+                          padding: const EdgeInsets.symmetric(
+                              horizontal: 6, vertical: 1),
                           decoration: BoxDecoration(
                             color: isSelected ? col.$3 : AppTheme.borderStrong,
                             borderRadius: BorderRadius.circular(10),
@@ -352,7 +379,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
             itemBuilder: (context, idx) {
               final col = _columns[idx];
               final colTasks = tasks.where((t) => t.status == col.$1).toList();
-              return _buildMobileColumnList(context, ref, col.$1, col.$2, col.$3, colTasks);
+              return _buildMobileColumnList(
+                  context, ref, col.$1, col.$2, col.$3, colTasks);
             },
           ),
         ),
@@ -381,11 +409,15 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
             ),
             child: Column(
               children: [
-                const Icon(Icons.inbox_outlined, size: 42, color: AppTheme.subtle),
+                const Icon(Icons.inbox_outlined,
+                    size: 42, color: AppTheme.subtle),
                 const SizedBox(height: 8),
                 Text(
                   'Belum ada tugas di status "$title"',
-                  style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600, color: AppTheme.muted),
+                  style: const TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.muted),
                 ),
                 const SizedBox(height: 4),
                 const Text(
@@ -413,15 +445,16 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
             icon: const Icon(Icons.add_rounded,
                 size: 18, color: AppTheme.primary),
             label: Text('Tambah Tugas di $title',
-                style: const TextStyle(
-                    fontWeight: FontWeight.w700, fontSize: 13)),
+                style:
+                    const TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
           ),
         const SizedBox(height: 32),
       ],
     );
   }
 
-  Widget _buildMobileTaskCard(BuildContext context, WidgetRef ref, TaskModel task) {
+  Widget _buildMobileTaskCard(
+      BuildContext context, WidgetRef ref, TaskModel task) {
     Color priorityColor = AppTheme.muted;
     String priorityText = 'Sedang';
 
@@ -460,7 +493,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                 Row(
                   children: [
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 7, vertical: 2),
                       decoration: BoxDecoration(
                         color: AppTheme.primaryLight,
                         borderRadius: BorderRadius.circular(6),
@@ -477,7 +511,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     ),
                     const SizedBox(width: 8),
                     Container(
-                      padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
+                      padding: const EdgeInsets.symmetric(
+                          horizontal: 6, vertical: 2),
                       decoration: BoxDecoration(
                         color: priorityColor.withValues(alpha: 0.1),
                         borderRadius: BorderRadius.circular(6),
@@ -488,7 +523,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                           Icon(
                             task.priority == 'high'
                                 ? Icons.arrow_upward_rounded
-                                : (task.priority == 'low' ? Icons.arrow_downward_rounded : Icons.drag_handle_rounded),
+                                : (task.priority == 'low'
+                                    ? Icons.arrow_downward_rounded
+                                    : Icons.drag_handle_rounded),
                             size: 11,
                             color: priorityColor,
                           ),
@@ -508,11 +545,15 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     if (task.subtasks.isNotEmpty)
                       Row(
                         children: [
-                          const Icon(Icons.check_circle_outline_rounded, size: 13, color: AppTheme.muted),
+                          const Icon(Icons.check_circle_outline_rounded,
+                              size: 13, color: AppTheme.muted),
                           const SizedBox(width: 3),
                           Text(
                             '${task.subtasks.where((s) => s.isDone).length}/${task.subtasks.length}',
-                            style: const TextStyle(fontSize: 11, color: AppTheme.muted, fontWeight: FontWeight.w600),
+                            style: const TextStyle(
+                                fontSize: 11,
+                                color: AppTheme.muted,
+                                fontWeight: FontWeight.w600),
                           ),
                         ],
                       ),
@@ -545,11 +586,15 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                 Row(
                   children: [
                     if (task.deadline != null && task.deadline!.isNotEmpty) ...[
-                      const Icon(Icons.calendar_today_rounded, size: 12, color: AppTheme.muted),
+                      const Icon(Icons.calendar_today_rounded,
+                          size: 12, color: AppTheme.muted),
                       const SizedBox(width: 4),
                       Text(
                         task.deadline!,
-                        style: const TextStyle(fontSize: 11, color: AppTheme.muted, fontWeight: FontWeight.w500),
+                        style: const TextStyle(
+                            fontSize: 11,
+                            color: AppTheme.muted,
+                            fontWeight: FontWeight.w500),
                       ),
                     ],
                     const Spacer(),
@@ -557,7 +602,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                       radius: 11,
                       backgroundColor: AppTheme.primaryLight,
                       child: Text(
-                        task.assigneeName.isNotEmpty ? task.assigneeName[0].toUpperCase() : 'U',
+                        task.assigneeName.isNotEmpty
+                            ? task.assigneeName[0].toUpperCase()
+                            : 'U',
                         style: const TextStyle(
                           fontSize: 10,
                           fontWeight: FontWeight.w800,
@@ -568,7 +615,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     const SizedBox(width: 6),
                     Text(
                       task.assigneeName,
-                      style: const TextStyle(fontSize: 11, color: AppTheme.ink, fontWeight: FontWeight.w600),
+                      style: const TextStyle(
+                          fontSize: 11,
+                          color: AppTheme.ink,
+                          fontWeight: FontWeight.w600),
                     ),
                   ],
                 ),
@@ -580,7 +630,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
     );
   }
 
-  Widget _buildListView(BuildContext context, WidgetRef ref, List<TaskModel> tasks) {
+  Widget _buildListView(
+      BuildContext context, WidgetRef ref, List<TaskModel> tasks) {
     if (tasks.isEmpty) {
       return const Center(
         child: Padding(
@@ -592,7 +643,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
               SizedBox(height: 10),
               Text(
                 'Belum ada tugas yang cocok',
-                style: TextStyle(fontWeight: FontWeight.w700, color: AppTheme.muted),
+                style: TextStyle(
+                    fontWeight: FontWeight.w700, color: AppTheme.muted),
               ),
             ],
           ),
@@ -607,7 +659,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
     );
   }
 
-  Widget _buildDocsView(BuildContext context, WidgetRef ref, ProjectModel project) {
+  Widget _buildDocsView(
+      BuildContext context, WidgetRef ref, ProjectModel project) {
     final docs = ref.watch(teamlyProvider).currentDocs;
     final isLeader = ref.watch(teamlyProvider).isProjectLeader;
 
@@ -651,22 +704,30 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
             children: [
               Row(
                 children: [
-                  const Icon(Icons.description_rounded, color: Colors.white, size: 24),
+                  const Icon(Icons.description_rounded,
+                      color: Colors.white, size: 24),
                   const SizedBox(width: 8),
                   const Text(
                     'Integrasi Google Docs',
-                    style: TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 16),
+                    style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 16),
                   ),
                   const Spacer(),
                   Container(
-                    padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                    padding:
+                        const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
                     decoration: BoxDecoration(
                       color: Colors.white.withValues(alpha: 0.2),
                       borderRadius: BorderRadius.circular(99),
                     ),
                     child: const Text(
                       'Live Sync',
-                      style: TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.w700),
+                      style: TextStyle(
+                          color: Colors.white,
+                          fontSize: 10,
+                          fontWeight: FontWeight.w700),
                     ),
                   ),
                 ],
@@ -674,7 +735,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
               const SizedBox(height: 8),
               const Text(
                 'Tautkan Google Docs tim agar spesifikasi fitur dan catatan sprint tersimpan rapi dan mudah diakses semua anggota.',
-                style: TextStyle(color: Colors.white70, fontSize: 12.5, height: 1.4),
+                style: TextStyle(
+                    color: Colors.white70, fontSize: 12.5, height: 1.4),
               ),
               const SizedBox(height: 14),
               ElevatedButton.icon(
@@ -682,11 +744,14 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                   backgroundColor: Colors.white,
                   foregroundColor: AppTheme.primaryDark,
                   elevation: 0,
-                  shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(10)),
+                  shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(10)),
                 ),
-                onPressed: () => _showAddDocDialog(context, ref, project.id),
+                onPressed: () => _showAddDocDialog(context, project.id),
                 icon: const Icon(Icons.link_rounded, size: 16),
-                label: const Text('+ Tautkan Google Doc Baru', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
+                label: const Text('+ Tautkan Google Doc Baru',
+                    style:
+                        TextStyle(fontWeight: FontWeight.w700, fontSize: 12)),
               ),
             ],
           ),
@@ -694,7 +759,11 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
         const SizedBox(height: 20),
         const Text(
           'DOKUMEN TERHUBUNG',
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppTheme.muted, letterSpacing: 0.5),
+          style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: AppTheme.muted,
+              letterSpacing: 0.5),
         ),
         const SizedBox(height: 10),
         if (docs.isEmpty)
@@ -738,7 +807,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                         color: const Color(0xFF4285F4).withValues(alpha: 0.12),
                         borderRadius: BorderRadius.circular(10),
                       ),
-                      child: const Icon(Icons.description_rounded, color: Color(0xFF4285F4), size: 20),
+                      child: const Icon(Icons.description_rounded,
+                          color: Color(0xFF4285F4), size: 20),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -747,11 +817,15 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                         children: [
                           Text(
                             doc.title,
-                            style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: AppTheme.ink),
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                                color: AppTheme.ink),
                           ),
                           Text(
                             'Oleh ${doc.author} · ${doc.updatedAt}',
-                            style: const TextStyle(fontSize: 11, color: AppTheme.muted),
+                            style: const TextStyle(
+                                fontSize: 11, color: AppTheme.muted),
                           ),
                         ],
                       ),
@@ -759,13 +833,17 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     IconButton(
                       tooltip: 'Buka di Google Docs',
                       onPressed: () => _openGoogleDocs(context, doc.url),
-                      icon: const Icon(Icons.open_in_new_rounded, color: AppTheme.primary, size: 20),
+                      icon: const Icon(Icons.open_in_new_rounded,
+                          color: AppTheme.primary, size: 20),
                     ),
                     if (isLeader)
                       IconButton(
                         tooltip: 'Hapus Tautan',
-                        onPressed: () => ref.read(teamlyProvider.notifier).deleteProjectDoc(doc.id),
-                        icon: const Icon(Icons.delete_outline_rounded, color: AppTheme.subtle, size: 20),
+                        onPressed: () => ref
+                            .read(teamlyProvider.notifier)
+                            .deleteProjectDoc(doc.id),
+                        icon: const Icon(Icons.delete_outline_rounded,
+                            color: AppTheme.subtle, size: 20),
                       ),
                   ],
                 ),
@@ -773,7 +851,11 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
         const SizedBox(height: 20),
         const Text(
           'TEMPLATE GOOGLE DOCS CEPAT',
-          style: TextStyle(fontSize: 12, fontWeight: FontWeight.w800, color: AppTheme.muted, letterSpacing: 0.5),
+          style: TextStyle(
+              fontSize: 12,
+              fontWeight: FontWeight.w800,
+              color: AppTheme.muted,
+              letterSpacing: 0.5),
         ),
         const SizedBox(height: 10),
         ...templates.map((tpl) => Container(
@@ -786,15 +868,22 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
               ),
               child: Row(
                 children: [
-                  const Icon(Icons.auto_stories_rounded, color: AppTheme.primary, size: 22),
+                  const Icon(Icons.auto_stories_rounded,
+                      color: AppTheme.primary, size: 22),
                   const SizedBox(width: 12),
                   Expanded(
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text(tpl.$1, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: AppTheme.ink)),
+                        Text(tpl.$1,
+                            style: const TextStyle(
+                                fontWeight: FontWeight.w700,
+                                fontSize: 13,
+                                color: AppTheme.ink)),
                         const SizedBox(height: 2),
-                        Text(tpl.$2, style: const TextStyle(fontSize: 11, color: AppTheme.muted)),
+                        Text(tpl.$2,
+                            style: const TextStyle(
+                                fontSize: 11, color: AppTheme.muted)),
                       ],
                     ),
                   ),
@@ -806,10 +895,15 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                             url: tpl.$3,
                           );
                       ScaffoldMessenger.of(context).showSnackBar(
-                        SnackBar(content: Text('${tpl.$1} ditambahkan ke Dokumen Project!')),
+                        SnackBar(
+                            content: Text(
+                                '${tpl.$1} ditambahkan ke Dokumen Project!')),
                       );
                     },
-                    child: const Text('Gunakan', style: TextStyle(color: AppTheme.primaryDark, fontWeight: FontWeight.w700)),
+                    child: const Text('Gunakan',
+                        style: TextStyle(
+                            color: AppTheme.primaryDark,
+                            fontWeight: FontWeight.w700)),
                   ),
                 ],
               ),
@@ -842,87 +936,22 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
       if (!context.mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(
-          content: Text('Gagal membuka Google Docs. Periksa browser atau aplikasi Docs.'),
+          content: Text(
+              'Gagal membuka Google Docs. Periksa browser atau aplikasi Docs.'),
         ),
       );
     }
   }
 
-  void _showAddDocDialog(BuildContext context, WidgetRef ref, int projectId) {
-    final titleCtrl = TextEditingController();
-    final urlCtrl = TextEditingController();
-
+  void _showAddDocDialog(BuildContext context, int projectId) {
     showDialog<void>(
       context: context,
-      builder: (ctx) => AlertDialog(
-        backgroundColor: AppTheme.surface,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        title: const Text('Tautkan Dokumen Google Docs', style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800)),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(
-              controller: titleCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Judul Dokumen',
-                hintText: 'e.g., Product Requirements Document',
-              ),
-            ),
-            const SizedBox(height: 12),
-            TextField(
-              controller: urlCtrl,
-              decoration: const InputDecoration(
-                labelText: 'Tautan URL Google Docs',
-                hintText: 'https://docs.google.com/document/d/...',
-              ),
-            ),
-          ],
-        ),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(ctx),
-            child: const Text('Batal'),
-          ),
-          FilledButton(
-            style: FilledButton.styleFrom(backgroundColor: AppTheme.primary),
-            onPressed: () async {
-              final title = titleCtrl.text.trim();
-              final url = urlCtrl.text.trim();
-              final uri = Uri.tryParse(url);
-              if (title.isEmpty ||
-                  uri == null ||
-                  uri.scheme != 'https' ||
-                  (uri.host != 'docs.google.com' &&
-                      uri.host != 'drive.google.com')) {
-                ScaffoldMessenger.of(ctx).showSnackBar(
-                  const SnackBar(
-                    content: Text('Isi judul dan tautan Google Docs yang valid.'),
-                  ),
-                );
-                return;
-              }
-              await ref.read(teamlyProvider.notifier).addProjectDoc(
-                    projectId: projectId,
-                    title: title,
-                    url: url,
-                  );
-              if (!ctx.mounted) return;
-              Navigator.pop(ctx);
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(content: Text('Dokumen Google Docs berhasil ditautkan!')),
-              );
-            },
-            child: const Text('Tautkan'),
-          ),
-        ],
-      ),
-    ).whenComplete(() {
-      titleCtrl.dispose();
-      urlCtrl.dispose();
-    });
+      builder: (_) => _AddGoogleDocDialog(projectId: projectId),
+    );
   }
 
-  void _showCreateIssueModal(BuildContext context, WidgetRef ref, {String initialStatus = 'todo'}) {
+  void _showCreateIssueModal(BuildContext context, WidgetRef ref,
+      {String initialStatus = 'todo'}) {
     if (!ensureAuthenticated(context, ref, 'membuat tugas baru')) return;
     if (!ref.read(teamlyProvider).isProjectLeader) return;
     var title = '';
@@ -936,12 +965,14 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
       context: context,
       isScrollControlled: true,
       backgroundColor: AppTheme.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setModalState) {
           final members = ref.read(teamlyProvider).currentMembers;
           return Padding(
-            padding: EdgeInsets.fromLTRB(20, 12, 20, MediaQuery.of(ctx).viewInsets.bottom + 20),
+            padding: EdgeInsets.fromLTRB(
+                20, 12, 20, MediaQuery.of(ctx).viewInsets.bottom + 20),
             child: SingleChildScrollView(
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -951,17 +982,24 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     children: [
                       Container(
                         padding: const EdgeInsets.all(6),
-                        decoration: BoxDecoration(color: AppTheme.primaryLight, borderRadius: BorderRadius.circular(8)),
-                        child: const Icon(Icons.assignment_add, color: AppTheme.primaryDark, size: 16),
+                        decoration: BoxDecoration(
+                            color: AppTheme.primaryLight,
+                            borderRadius: BorderRadius.circular(8)),
+                        child: const Icon(Icons.assignment_add,
+                            color: AppTheme.primaryDark, size: 16),
                       ),
                       const SizedBox(width: 8),
                       const Text(
                         'Buat Tugas Baru',
-                        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800, color: AppTheme.ink),
+                        style: TextStyle(
+                            fontSize: 16,
+                            fontWeight: FontWeight.w800,
+                            color: AppTheme.ink),
                       ),
                       const Spacer(),
                       IconButton(
-                        icon: const Icon(Icons.close_rounded, color: AppTheme.muted),
+                        icon: const Icon(Icons.close_rounded,
+                            color: AppTheme.muted),
                         onPressed: () => Navigator.pop(ctx),
                       ),
                     ],
@@ -970,7 +1008,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                   TextField(
                     autofocus: true,
                     onChanged: (value) => title = value,
-                    style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w600, color: AppTheme.ink),
+                    style: const TextStyle(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.ink),
                     decoration: const InputDecoration(
                       labelText: 'Ringkasan Tugas (Summary)*',
                       hintText: 'e.g. Rancang UI dashboard dan integrasi API',
@@ -1044,8 +1085,7 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                   DropdownButtonFormField<int>(
                     initialValue: selectedAssigneeId ?? -1,
                     isExpanded: true,
-                    decoration:
-                        _taskDropdownDecoration('Penanggung jawab'),
+                    decoration: _taskDropdownDecoration('Penanggung jawab'),
                     items: [
                       const DropdownMenuItem(
                           value: -1, child: Text('Belum ditentukan')),
@@ -1094,7 +1134,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     style: FilledButton.styleFrom(
                       backgroundColor: AppTheme.primary,
                       padding: const EdgeInsets.symmetric(vertical: 14),
-                      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
+                      shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12)),
                     ),
                     onPressed: () async {
                       final trimmedTitle = title.trim();
@@ -1116,11 +1157,15 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                       if (ctx.mounted) Navigator.pop(ctx);
                       if (context.mounted) {
                         ScaffoldMessenger.of(context).showSnackBar(
-                          SnackBar(content: Text('Tugas "$trimmedTitle" berhasil ditambahkan!')),
+                          SnackBar(
+                              content: Text(
+                                  'Tugas "$trimmedTitle" berhasil ditambahkan!')),
                         );
                       }
                     },
-                    child: const Text('Simpan Tugas', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 14)),
+                    child: const Text('Simpan Tugas',
+                        style: TextStyle(
+                            fontWeight: FontWeight.w800, fontSize: 14)),
                   ),
                 ],
               ),
@@ -1147,12 +1192,12 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
         ),
         focusedBorder: OutlineInputBorder(
           borderRadius: BorderRadius.circular(12),
-          borderSide:
-              const BorderSide(color: AppTheme.primary, width: 1.5),
+          borderSide: const BorderSide(color: AppTheme.primary, width: 1.5),
         ),
       );
 
-  void _showTaskDetailSheet(BuildContext context, WidgetRef ref, TaskModel task) {
+  void _showTaskDetailSheet(
+      BuildContext context, WidgetRef ref, TaskModel task) {
     final titleCtrl = TextEditingController(text: task.title);
     final descCtrl = TextEditingController(text: task.description);
     final commentCtrl = TextEditingController();
@@ -1162,10 +1207,14 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
       context: context,
       isScrollControlled: true,
       backgroundColor: AppTheme.surface,
-      shape: const RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
+      shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(20))),
       builder: (ctx) => StatefulBuilder(
         builder: (ctx, setDetailState) {
-          final liveTask = ref.watch(teamlyProvider).allTasks.firstWhere((t) => t.id == task.id, orElse: () => task);
+          final liveTask = ref
+              .watch(teamlyProvider)
+              .allTasks
+              .firstWhere((t) => t.id == task.id, orElse: () => task);
           final isLeader = ref.watch(teamlyProvider).isProjectLeader;
 
           return DraggableScrollableSheet(
@@ -1184,7 +1233,9 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     child: Container(
                       width: 36,
                       height: 4,
-                      decoration: BoxDecoration(color: AppTheme.borderStrong, borderRadius: BorderRadius.circular(2)),
+                      decoration: BoxDecoration(
+                          color: AppTheme.borderStrong,
+                          borderRadius: BorderRadius.circular(2)),
                     ),
                   ),
                   const SizedBox(height: 12),
@@ -1192,7 +1243,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                   Row(
                     children: [
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 8, vertical: 3),
                         decoration: BoxDecoration(
                           color: AppTheme.primaryLight,
                           borderRadius: BorderRadius.circular(6),
@@ -1200,13 +1252,17 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                         ),
                         child: Text(
                           liveTask.issueKey,
-                          style: const TextStyle(color: AppTheme.primaryDark, fontWeight: FontWeight.w800, fontSize: 11),
+                          style: const TextStyle(
+                              color: AppTheme.primaryDark,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 11),
                         ),
                       ),
                       const Spacer(),
                       // Status Dropdown
                       Container(
-                        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 2),
+                        padding: const EdgeInsets.symmetric(
+                            horizontal: 10, vertical: 2),
                         decoration: BoxDecoration(
                           color: AppTheme.primaryLight,
                           borderRadius: BorderRadius.circular(8),
@@ -1215,15 +1271,27 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                         child: DropdownButtonHideUnderline(
                           child: DropdownButton<String>(
                             value: liveTask.status,
-                            icon: const Icon(Icons.keyboard_arrow_down_rounded, color: AppTheme.primaryDark, size: 16),
-                            style: const TextStyle(color: AppTheme.primaryDark, fontWeight: FontWeight.w700, fontSize: 12),
-                            items: _columns.map((c) => DropdownMenuItem(value: c.$1, child: Text(c.$2))).toList(),
-                            onChanged: isLeader ? (newStatus) {
-                              if (newStatus != null) {
-                                ref.read(teamlyProvider.notifier).changeTaskStatus(liveTask, newStatus);
-                                setDetailState(() {});
-                              }
-                            } : null,
+                            icon: const Icon(Icons.keyboard_arrow_down_rounded,
+                                color: AppTheme.primaryDark, size: 16),
+                            style: const TextStyle(
+                                color: AppTheme.primaryDark,
+                                fontWeight: FontWeight.w700,
+                                fontSize: 12),
+                            items: _columns
+                                .map((c) => DropdownMenuItem(
+                                    value: c.$1, child: Text(c.$2)))
+                                .toList(),
+                            onChanged: isLeader
+                                ? (newStatus) {
+                                    if (newStatus != null) {
+                                      ref
+                                          .read(teamlyProvider.notifier)
+                                          .changeTaskStatus(
+                                              liveTask, newStatus);
+                                      setDetailState(() {});
+                                    }
+                                  }
+                                : null,
                           ),
                         ),
                       ),
@@ -1231,14 +1299,18 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                       if (isLeader)
                         IconButton(
                           tooltip: 'Hapus Tugas',
-                          icon: const Icon(Icons.delete_outline_rounded, color: AppTheme.danger, size: 20),
+                          icon: const Icon(Icons.delete_outline_rounded,
+                              color: AppTheme.danger, size: 20),
                           onPressed: () {
-                            ref.read(teamlyProvider.notifier).deleteTask(liveTask);
+                            ref
+                                .read(teamlyProvider.notifier)
+                                .deleteTask(liveTask);
                             Navigator.pop(ctx);
                           },
                         ),
                       IconButton(
-                        icon: const Icon(Icons.close_rounded, color: AppTheme.muted),
+                        icon: const Icon(Icons.close_rounded,
+                            color: AppTheme.muted),
                         onPressed: () => Navigator.pop(ctx),
                       ),
                     ],
@@ -1248,7 +1320,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                   TextField(
                     controller: titleCtrl,
                     readOnly: !isLeader,
-                    style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w800, color: AppTheme.ink),
+                    style: const TextStyle(
+                        fontSize: 18,
+                        fontWeight: FontWeight.w800,
+                        color: AppTheme.ink),
                     decoration: const InputDecoration(
                       hintText: 'Judul tugas...',
                       border: InputBorder.none,
@@ -1258,13 +1333,19 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     ),
                     onSubmitted: (v) {
                       if (v.trim().isNotEmpty) {
-                        ref.read(teamlyProvider.notifier).updateTask(liveTask.copyWith(title: v.trim()));
+                        ref
+                            .read(teamlyProvider.notifier)
+                            .updateTask(liveTask.copyWith(title: v.trim()));
                       }
                     },
                   ),
                   const Divider(color: AppTheme.borderSubtle, height: 20),
                   // Description
-                  const Text('Deskripsi Tugas', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppTheme.ink)),
+                  const Text('Deskripsi Tugas',
+                      style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w700,
+                          color: AppTheme.ink)),
                   const SizedBox(height: 6),
                   TextField(
                     controller: descCtrl,
@@ -1275,55 +1356,85 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                       hintText: 'Tambahkan deskripsi lengkap tugas...',
                       filled: true,
                       fillColor: AppTheme.canvas,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppTheme.borderSubtle)),
-                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppTheme.borderSubtle)),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide:
+                              const BorderSide(color: AppTheme.borderSubtle)),
+                      enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide:
+                              const BorderSide(color: AppTheme.borderSubtle)),
                     ),
                     onSubmitted: (v) {
-                      ref.read(teamlyProvider.notifier).updateTask(liveTask.copyWith(description: v));
+                      ref
+                          .read(teamlyProvider.notifier)
+                          .updateTask(liveTask.copyWith(description: v));
                     },
                   ),
                   const SizedBox(height: 18),
                   // Subtasks
                   Row(
                     children: [
-                      const Text('Sub-tugas', style: TextStyle(fontSize: 13, fontWeight: FontWeight.w700, color: AppTheme.ink)),
+                      const Text('Sub-tugas',
+                          style: TextStyle(
+                              fontSize: 13,
+                              fontWeight: FontWeight.w700,
+                              color: AppTheme.ink)),
                       const Spacer(),
                       if (isLeader)
                         TextButton.icon(
-                        onPressed: () {
-                          showDialog(
-                            context: context,
-                            builder: (dCtx) => AlertDialog(
-                              backgroundColor: AppTheme.surface,
-                              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-                              title: const Text('Tambah Sub-tugas', style: TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
-                              content: TextField(
-                                controller: subtaskCtrl,
-                                autofocus: true,
-                                decoration: const InputDecoration(hintText: 'e.g. Buat unit test atau wireframe'),
-                              ),
-                              actions: [
-                                TextButton(onPressed: () => Navigator.pop(dCtx), child: const Text('Batal')),
-                                FilledButton(
-                                  style: FilledButton.styleFrom(backgroundColor: AppTheme.primary),
-                                  onPressed: () {
-                                    ref.read(teamlyProvider.notifier).addSubtask(liveTask.id, subtaskCtrl.text);
-                                    subtaskCtrl.clear();
-                                    Navigator.pop(dCtx);
-                                  },
-                                  child: const Text('Tambah'),
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (dCtx) => AlertDialog(
+                                backgroundColor: AppTheme.surface,
+                                shape: RoundedRectangleBorder(
+                                    borderRadius: BorderRadius.circular(16)),
+                                title: const Text('Tambah Sub-tugas',
+                                    style: TextStyle(
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w700)),
+                                content: TextField(
+                                  controller: subtaskCtrl,
+                                  autofocus: true,
+                                  decoration: const InputDecoration(
+                                      hintText:
+                                          'e.g. Buat unit test atau wireframe'),
                                 ),
-                              ],
-                            ),
-                          );
-                        },
-                        icon: const Icon(Icons.add_rounded, size: 16, color: AppTheme.primary),
-                        label: const Text('Tambah Subtask', style: TextStyle(fontSize: 12, color: AppTheme.primaryDark, fontWeight: FontWeight.w700)),
-                      ),
+                                actions: [
+                                  TextButton(
+                                      onPressed: () => Navigator.pop(dCtx),
+                                      child: const Text('Batal')),
+                                  FilledButton(
+                                    style: FilledButton.styleFrom(
+                                        backgroundColor: AppTheme.primary),
+                                    onPressed: () {
+                                      ref
+                                          .read(teamlyProvider.notifier)
+                                          .addSubtask(
+                                              liveTask.id, subtaskCtrl.text);
+                                      subtaskCtrl.clear();
+                                      Navigator.pop(dCtx);
+                                    },
+                                    child: const Text('Tambah'),
+                                  ),
+                                ],
+                              ),
+                            );
+                          },
+                          icon: const Icon(Icons.add_rounded,
+                              size: 16, color: AppTheme.primary),
+                          label: const Text('Tambah Subtask',
+                              style: TextStyle(
+                                  fontSize: 12,
+                                  color: AppTheme.primaryDark,
+                                  fontWeight: FontWeight.w700)),
+                        ),
                     ],
                   ),
                   if (liveTask.subtasks.isEmpty)
-                    const Text('Belum ada sub-tugas.', style: TextStyle(fontSize: 12, color: AppTheme.muted))
+                    const Text('Belum ada sub-tugas.',
+                        style: TextStyle(fontSize: 12, color: AppTheme.muted))
                   else
                     ...liveTask.subtasks.map((st) => CheckboxListTile(
                           value: st.isDone,
@@ -1335,27 +1446,41 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                             style: TextStyle(
                               fontSize: 13,
                               color: st.isDone ? AppTheme.subtle : AppTheme.ink,
-                              decoration: st.isDone ? TextDecoration.lineThrough : null,
+                              decoration:
+                                  st.isDone ? TextDecoration.lineThrough : null,
                             ),
                           ),
-                          onChanged: isLeader ? (_) {
-                            ref.read(teamlyProvider.notifier).toggleSubtask(liveTask.id, st.id);
-                          } : null,
+                          onChanged: isLeader
+                              ? (_) {
+                                  ref
+                                      .read(teamlyProvider.notifier)
+                                      .toggleSubtask(liveTask.id, st.id);
+                                }
+                              : null,
                         )),
                   const Divider(color: AppTheme.borderSubtle, height: 24),
                   // Confluence / Google Docs Content
                   Row(
                     children: [
-                      const Icon(Icons.description_rounded, color: Color(0xFF4285F4), size: 18),
+                      const Icon(Icons.description_rounded,
+                          color: Color(0xFF4285F4), size: 18),
                       const SizedBox(width: 8),
-                      const Text('Dokumen Spesifikasi (Google Docs)', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: AppTheme.ink)),
+                      const Text('Dokumen Spesifikasi (Google Docs)',
+                          style: TextStyle(
+                              fontWeight: FontWeight.w700,
+                              fontSize: 13,
+                              color: AppTheme.ink)),
                       const Spacer(),
                       TextButton(
                         onPressed: () => _openGoogleDocs(
                           context,
                           'https://docs.google.com/document/create',
                         ),
-                        child: const Text('Buka Template', style: TextStyle(color: AppTheme.primaryDark, fontSize: 11.5, fontWeight: FontWeight.w700)),
+                        child: const Text('Buka Template',
+                            style: TextStyle(
+                                color: AppTheme.primaryDark,
+                                fontSize: 11.5,
+                                fontWeight: FontWeight.w700)),
                       ),
                     ],
                   ),
@@ -1368,18 +1493,24 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                     ),
                     child: Row(
                       children: [
-                        const Icon(Icons.article_outlined, color: AppTheme.primary, size: 20),
+                        const Icon(Icons.article_outlined,
+                            color: AppTheme.primary, size: 20),
                         const SizedBox(width: 10),
                         const Expanded(
                           child: Text(
                             'Product Requirements & Scope',
-                            style: TextStyle(fontSize: 12.5, fontWeight: FontWeight.w600, color: AppTheme.ink),
+                            style: TextStyle(
+                                fontSize: 12.5,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.ink),
                           ),
                         ),
                         OutlinedButton(
                           style: OutlinedButton.styleFrom(
-                            side: const BorderSide(color: AppTheme.primaryBorder),
-                            padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
+                            side:
+                                const BorderSide(color: AppTheme.primaryBorder),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 10, vertical: 4),
                           ),
                           onPressed: () {
                             final projectDocs =
@@ -1391,14 +1522,22 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                                     : 'https://docs.google.com/document/create';
                             _openGoogleDocs(context, url);
                           },
-                          child: const Text('Open Doc', style: TextStyle(color: AppTheme.primaryDark, fontSize: 11, fontWeight: FontWeight.w700)),
+                          child: const Text('Open Doc',
+                              style: TextStyle(
+                                  color: AppTheme.primaryDark,
+                                  fontSize: 11,
+                                  fontWeight: FontWeight.w700)),
                         ),
                       ],
                     ),
                   ),
                   const Divider(color: AppTheme.borderSubtle, height: 24),
                   // Activity & Comments
-                  const Text('Diskusi & Komentar', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: AppTheme.ink)),
+                  const Text('Diskusi & Komentar',
+                      style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                          color: AppTheme.ink)),
                   const SizedBox(height: 8),
                   TextField(
                     controller: commentCtrl,
@@ -1407,10 +1546,17 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                       hintText: 'Tulis komentar atau update...',
                       filled: true,
                       fillColor: AppTheme.canvas,
-                      border: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppTheme.borderSubtle)),
-                      enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(10), borderSide: const BorderSide(color: AppTheme.borderSubtle)),
+                      border: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide:
+                              const BorderSide(color: AppTheme.borderSubtle)),
+                      enabledBorder: OutlineInputBorder(
+                          borderRadius: BorderRadius.circular(10),
+                          borderSide:
+                              const BorderSide(color: AppTheme.borderSubtle)),
                       suffixIcon: IconButton(
-                        icon: const Icon(Icons.send_rounded, color: AppTheme.primary, size: 18),
+                        icon: const Icon(Icons.send_rounded,
+                            color: AppTheme.primary, size: 18),
                         onPressed: () async {
                           final text = commentCtrl.text.trim();
                           if (text.isEmpty) return;
@@ -1434,9 +1580,12 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                   Wrap(
                     spacing: 6,
                     children: [
-                      _quickCommentChip('Siapa yang mengerjakan ini?', commentCtrl),
-                      _quickCommentChip('Bisa minta info lebih lanjut?', commentCtrl),
-                      _quickCommentChip('Update status hari ini...', commentCtrl),
+                      _quickCommentChip(
+                          'Siapa yang mengerjakan ini?', commentCtrl),
+                      _quickCommentChip(
+                          'Bisa minta info lebih lanjut?', commentCtrl),
+                      _quickCommentChip(
+                          'Update status hari ini...', commentCtrl),
                     ],
                   ),
                   const SizedBox(height: 12),
@@ -1451,7 +1600,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                               backgroundColor: AppTheme.primaryLight,
                               child: Text(
                                 c.author.isNotEmpty ? c.author[0] : 'U',
-                                style: const TextStyle(color: AppTheme.primaryDark, fontSize: 11, fontWeight: FontWeight.w800),
+                                style: const TextStyle(
+                                    color: AppTheme.primaryDark,
+                                    fontSize: 11,
+                                    fontWeight: FontWeight.w800),
                               ),
                             ),
                             const SizedBox(width: 8),
@@ -1461,14 +1613,21 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                                 decoration: BoxDecoration(
                                   color: AppTheme.canvas,
                                   borderRadius: BorderRadius.circular(10),
-                                  border: Border.all(color: AppTheme.borderSubtle),
+                                  border:
+                                      Border.all(color: AppTheme.borderSubtle),
                                 ),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
-                                    Text('${c.author} · ${c.time}', style: const TextStyle(color: AppTheme.muted, fontSize: 11)),
+                                    Text('${c.author} · ${c.time}',
+                                        style: const TextStyle(
+                                            color: AppTheme.muted,
+                                            fontSize: 11)),
                                     const SizedBox(height: 2),
-                                    Text(c.text, style: const TextStyle(fontSize: 12.5, color: AppTheme.ink)),
+                                    Text(c.text,
+                                        style: const TextStyle(
+                                            fontSize: 12.5,
+                                            color: AppTheme.ink)),
                                   ],
                                 ),
                               ),
@@ -1478,19 +1637,28 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
                       )),
                   const Divider(color: AppTheme.borderSubtle, height: 24),
                   // Details section
-                  const Text('Detail Atribut', style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13, color: AppTheme.ink)),
+                  const Text('Detail Atribut',
+                      style: TextStyle(
+                          fontWeight: FontWeight.w700,
+                          fontSize: 13,
+                          color: AppTheme.ink)),
                   const SizedBox(height: 8),
                   _buildDetailRow(
                     'Penanggung Jawab',
                     liveTask.assigneeName,
                     actionLabel: isLeader ? 'Tugaskan ke saya' : null,
-                    onAction: isLeader ? () {
-                      final me = ref.read(teamlyProvider).user?.name ?? 'Saya';
-                      ref.read(teamlyProvider.notifier).updateTask(liveTask.copyWith(assigneeName: me));
-                    } : null,
+                    onAction: isLeader
+                        ? () {
+                            final me =
+                                ref.read(teamlyProvider).user?.name ?? 'Saya';
+                            ref.read(teamlyProvider.notifier).updateTask(
+                                liveTask.copyWith(assigneeName: me));
+                          }
+                        : null,
                   ),
                   _buildDetailRow('Prioritas', liveTask.priority.toUpperCase()),
-                  _buildDetailRow('Deadline', liveTask.deadline ?? 'Belum ditentukan'),
+                  _buildDetailRow(
+                      'Deadline', liveTask.deadline ?? 'Belum ditentukan'),
                   _buildDetailRow('Reporter', liveTask.reporter),
                   const SizedBox(height: 32),
                 ],
@@ -1502,18 +1670,33 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
     );
   }
 
-  Widget _buildDetailRow(String label, String value, {String? actionLabel, VoidCallback? onAction}) {
+  Widget _buildDetailRow(String label, String value,
+      {String? actionLabel, VoidCallback? onAction}) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 5),
       child: Row(
         children: [
-          SizedBox(width: 130, child: Text(label, style: const TextStyle(color: AppTheme.muted, fontSize: 12))),
-          Expanded(child: Text(value, style: const TextStyle(color: AppTheme.ink, fontSize: 12.5, fontWeight: FontWeight.w600))),
+          SizedBox(
+              width: 130,
+              child: Text(label,
+                  style: const TextStyle(color: AppTheme.muted, fontSize: 12))),
+          Expanded(
+              child: Text(value,
+                  style: const TextStyle(
+                      color: AppTheme.ink,
+                      fontSize: 12.5,
+                      fontWeight: FontWeight.w600))),
           if (actionLabel != null)
             TextButton(
-              style: TextButton.styleFrom(padding: EdgeInsets.zero, visualDensity: VisualDensity.compact),
+              style: TextButton.styleFrom(
+                  padding: EdgeInsets.zero,
+                  visualDensity: VisualDensity.compact),
               onPressed: onAction,
-              child: Text(actionLabel, style: const TextStyle(color: AppTheme.primaryDark, fontSize: 11.5, fontWeight: FontWeight.w700)),
+              child: Text(actionLabel,
+                  style: const TextStyle(
+                      color: AppTheme.primaryDark,
+                      fontSize: 11.5,
+                      fontWeight: FontWeight.w700)),
             ),
         ],
       ),
@@ -1524,7 +1707,8 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
     return ActionChip(
       backgroundColor: AppTheme.canvas,
       side: const BorderSide(color: AppTheme.borderSubtle),
-      label: Text(label, style: const TextStyle(color: AppTheme.muted, fontSize: 11)),
+      label: Text(label,
+          style: const TextStyle(color: AppTheme.muted, fontSize: 11)),
       onPressed: () => ctrl.text = label,
     );
   }
@@ -1540,7 +1724,10 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
             SizedBox(height: 12),
             Text(
               'Belum ada project aktif',
-              style: TextStyle(color: AppTheme.ink, fontSize: 16, fontWeight: FontWeight.w700),
+              style: TextStyle(
+                  color: AppTheme.ink,
+                  fontSize: 16,
+                  fontWeight: FontWeight.w700),
             ),
             SizedBox(height: 6),
             Text(
@@ -1551,6 +1738,112 @@ class _TasksScreenState extends ConsumerState<TasksScreen> with SingleTickerProv
           ],
         ),
       ),
+    );
+  }
+}
+
+class _AddGoogleDocDialog extends ConsumerStatefulWidget {
+  const _AddGoogleDocDialog({required this.projectId});
+
+  final int projectId;
+
+  @override
+  ConsumerState<_AddGoogleDocDialog> createState() =>
+      _AddGoogleDocDialogState();
+}
+
+class _AddGoogleDocDialogState extends ConsumerState<_AddGoogleDocDialog> {
+  final _titleController = TextEditingController();
+  final _urlController = TextEditingController();
+  bool _isSaving = false;
+
+  @override
+  void dispose() {
+    _titleController.dispose();
+    _urlController.dispose();
+    super.dispose();
+  }
+
+  Future<void> _submit() async {
+    if (_isSaving) return;
+    final title = _titleController.text.trim();
+    final url = _urlController.text.trim();
+    final uri = Uri.tryParse(url);
+    if (title.isEmpty ||
+        uri == null ||
+        uri.scheme != 'https' ||
+        (uri.host != 'docs.google.com' && uri.host != 'drive.google.com')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Isi judul dan tautan Google Docs yang valid.'),
+        ),
+      );
+      return;
+    }
+
+    setState(() => _isSaving = true);
+    await ref.read(teamlyProvider.notifier).addProjectDoc(
+          projectId: widget.projectId,
+          title: title,
+          url: url,
+        );
+    if (!mounted) return;
+
+    final messenger = ScaffoldMessenger.of(context);
+    Navigator.of(context).pop();
+    messenger.showSnackBar(
+      const SnackBar(content: Text('Dokumen Google Docs berhasil ditautkan!')),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AlertDialog(
+      backgroundColor: AppTheme.surface,
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+      title: const Text(
+        'Tautkan Dokumen Google Docs',
+        style: TextStyle(fontSize: 16, fontWeight: FontWeight.w800),
+      ),
+      content: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          TextField(
+            controller: _titleController,
+            enabled: !_isSaving,
+            decoration: const InputDecoration(
+              labelText: 'Judul Dokumen',
+              hintText: 'e.g., Product Requirements Document',
+            ),
+          ),
+          const SizedBox(height: 12),
+          TextField(
+            controller: _urlController,
+            enabled: !_isSaving,
+            keyboardType: TextInputType.url,
+            decoration: const InputDecoration(
+              labelText: 'Tautan URL Google Docs',
+              hintText: 'https://docs.google.com/document/d/...',
+            ),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(
+          onPressed: _isSaving ? null : () => Navigator.of(context).pop(),
+          child: const Text('Batal'),
+        ),
+        FilledButton(
+          onPressed: _isSaving ? null : _submit,
+          style: FilledButton.styleFrom(backgroundColor: AppTheme.primary),
+          child: _isSaving
+              ? const SizedBox.square(
+                  dimension: 18,
+                  child: CircularProgressIndicator(strokeWidth: 2),
+                )
+              : const Text('Tautkan'),
+        ),
+      ],
     );
   }
 }

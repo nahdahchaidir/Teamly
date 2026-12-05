@@ -27,23 +27,11 @@ class AuthRepository {
     this._client,
     this._storage, {
     TeamlyLocalDatabase? localDatabase,
-    String? demoManagerPassword,
-    String? demoMemberPassword,
-  })  : _localDatabase = localDatabase ?? SqliteTeamlyLocalDatabase(),
-        _demoManagerPassword =
-            demoManagerPassword ?? _configuredManagerPassword,
-        _demoMemberPassword = demoMemberPassword ?? _configuredMemberPassword;
-
-  static const _configuredManagerPassword =
-      String.fromEnvironment('TEAMLY_DEMO_MANAGER_PASSWORD');
-  static const _configuredMemberPassword =
-      String.fromEnvironment('TEAMLY_DEMO_MEMBER_PASSWORD');
+  }) : _localDatabase = localDatabase ?? SqliteTeamlyLocalDatabase();
 
   final ApiClient _client;
   final TokenStorage _storage;
   final TeamlyLocalDatabase _localDatabase;
-  final String _demoManagerPassword;
-  final String _demoMemberPassword;
 
   static bool isDemoEmail(String email) {
     final normalized = email.trim().toLowerCase();
@@ -55,14 +43,14 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
+    if (isDemoEmail(email)) {
+      return loginDemo(email: email, password: password);
+    }
+
     try {
       return await login(email: email, password: password);
     } on DioException catch (error) {
       if (!_isBackendUnavailable(error)) rethrow;
-      if (isDemoEmail(email)) {
-        return loginDemo(email: email, password: password);
-      }
-
       final user =
           await _localDatabase.authenticateLocalAccount(email, password);
       if (user == null) {
@@ -85,19 +73,11 @@ class AuthRepository {
     if (!isDemoEmail(normalizedEmail)) {
       throw ArgumentError.value(email, 'email', 'Bukan akun demo Teamly.');
     }
-    final user = await _localDatabase.getDemoAccount(normalizedEmail);
+    final user = await _localDatabase.authenticateDemoAccount(
+      normalizedEmail,
+      password,
+    );
     if (user == null) {
-      throw StateError('Akun demo tidak tersedia di database lokal.');
-    }
-    final expectedPassword = normalizedEmail == 'admin@teamly.com'
-        ? _demoManagerPassword
-        : _demoMemberPassword;
-    if (expectedPassword.isEmpty) {
-      throw StateError(
-        'Credential akun demo offline belum dikonfigurasi pada build ini.',
-      );
-    }
-    if (password != expectedPassword) {
       throw const FormatException(
         'Email atau kata sandi akun demo tidak valid.',
       );

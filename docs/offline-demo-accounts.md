@@ -7,18 +7,14 @@ Aplikasi menyiapkan akun demo berikut di SQLite lokal:
 | `admin@teamly.com` | Project Manager |
 | `nafaucha@gmail.com` | Frontend Developer / anggota |
 
-Kredensial tidak disimpan di source code atau database. Atur password ketika
-membangun APK melalui `--dart-define`:
+Akun demo diautentikasi langsung oleh SQLite lokal menggunakan salt dan hash
+PBKDF2, sehingga tidak memerlukan konfigurasi `--dart-define` dan tidak
+bergantung pada server saat login. Kredensial demo ini hanya untuk penggunaan
+contoh; jangan gunakan ulang untuk akun atau layanan lain.
 
-```sh
-flutter build apk --release \
-  --dart-define=TEAMLY_DEMO_MANAGER_PASSWORD='<password-manager>' \
-  --dart-define=TEAMLY_DEMO_MEMBER_PASSWORD='<password-member>'
-```
-
-Login dan pendaftaran lokal menjadi fallback ketika backend tidak dapat
-dijangkau, endpoint tidak ditemukan (404), atau backend merespons 5xx. Error
-kredensial (seperti 401) tetap ditampilkan dan tidak dialihkan ke login lokal.
+Login serta pendaftaran akun biasa dapat memakai backend. Jika backend tidak
+dapat dijangkau, endpoint tidak ditemukan (404), atau server merespons 5xx,
+aplikasi menyediakan fallback akun lokal.
 
 Pendaftaran baru juga dapat dilakukan tanpa backend; akun lokal langsung aktif
 dan password disimpan sebagai hash PBKDF2. Akun baru menjadi Project Manager

@@ -6,6 +6,7 @@ import 'package:teamly_flutter/core/storage/teamly_local_database.dart';
 import 'package:teamly_flutter/core/storage/token_storage.dart';
 import 'package:teamly_flutter/features/dashboard/screens/dashboard_screen.dart';
 import 'package:teamly_flutter/features/projects/screens/projects_screen.dart';
+import 'package:teamly_flutter/features/tasks/screens/tasks_screen.dart';
 import 'package:teamly_flutter/shared/models/teamly_models.dart';
 
 class _MemoryTokenStorage extends TokenStorage {
@@ -54,6 +55,11 @@ class _MemoryTeamlyLocalDatabase implements TeamlyLocalDatabase {
   Future<UserModel?> getDemoAccount(String email) async => null;
 
   @override
+  Future<UserModel?> authenticateDemoAccount(
+          String email, String password) async =>
+      null;
+
+  @override
   Future<UserModel?> authenticateLocalAccount(
           String email, String password) async =>
       null;
@@ -99,6 +105,32 @@ Future<ProviderContainer> _managerContainer(WidgetTester tester) async {
   }
   await container.read(teamlyProvider.notifier).setAuthenticatedSession(
         'local_test_manager',
+        const UserModel(
+          id: 2,
+          name: 'Admin Teamly',
+          email: 'admin@teamly.com',
+          role: 'Project Manager',
+        ),
+      );
+  return container;
+}
+
+Future<ProviderContainer> _demoManagerContainer(WidgetTester tester) async {
+  final storage = _MemoryTokenStorage();
+  final database = _MemoryTeamlyLocalDatabase();
+  final container = ProviderContainer(
+    overrides: [
+      tokenStorageProvider.overrideWithValue(storage),
+      teamlyLocalDatabaseProvider.overrideWithValue(database),
+    ],
+  );
+  addTearDown(container.dispose);
+
+  for (var i = 0; i < 10 && !container.read(teamlyProvider).initialized; i++) {
+    await tester.pump();
+  }
+  await container.read(teamlyProvider.notifier).setAuthenticatedSession(
+        'local_demo_2',
         const UserModel(
           id: 2,
           name: 'Admin Teamly',
@@ -162,6 +194,41 @@ void main() {
       contains('Project Baru'),
     );
     expect(container.read(teamlyProvider).currentDocs, isEmpty);
+  });
+
+  testWidgets(
+      'Google Docs dialog saves link and closes without framework errors',
+      (tester) async {
+    final container = await _demoManagerContainer(tester);
+    await tester.pumpWidget(
+      UncontrolledProviderScope(
+        container: container,
+        child: const MaterialApp(home: TasksScreen()),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('Dokumen'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('+ Tautkan Google Doc Baru'));
+    await tester.pumpAndSettle();
+
+    await tester.enterText(
+      find.byType(TextField).at(0),
+      'Dokumen Spesifikasi',
+    );
+    await tester.enterText(
+      find.byType(TextField).at(1),
+      'https://docs.google.com/document/d/example123/edit',
+    );
+    await tester.tap(find.text('Tautkan'));
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+    expect(
+      container.read(teamlyProvider).currentDocs.single.url,
+      'https://docs.google.com/document/d/example123/edit',
+    );
   });
 }
 

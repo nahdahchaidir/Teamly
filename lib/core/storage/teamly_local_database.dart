@@ -9,6 +9,7 @@ import '../../shared/models/teamly_models.dart';
 
 abstract interface class TeamlyLocalDatabase {
   Future<UserModel?> getDemoAccount(String email);
+  Future<UserModel?> authenticateDemoAccount(String email, String password);
   Future<UserModel?> authenticateLocalAccount(String email, String password);
   Future<UserModel> registerLocalAccount({
     required String name,
@@ -33,6 +34,11 @@ class SqliteTeamlyLocalDatabase implements TeamlyLocalDatabase {
 
   static const _databaseName = 'teamly.db';
   static const _workspaceKey = 'demo_workspace';
+  static const _memberDemoSalt = 'AAECAwQFBgcICQoLDA0ODw==';
+  static const _memberDemoHash = 'h97iI99Fn0wtOliL9xzwIaBSix8lg/8IbsLgLL7ZTv4=';
+  static const _managerDemoSalt = 'EBESExQVFhcYGRobHB0eHw==';
+  static const _managerDemoHash =
+      '+lEzL2u4zqbwxWd99APMFJY1ydIzGKiHfWzc0HbcmBg=';
   static const _passwordIterations = 120000;
   static const _passwordBits = 256;
 
@@ -47,14 +53,16 @@ class SqliteTeamlyLocalDatabase implements TeamlyLocalDatabase {
     return _factory.openDatabase(
       path.join(directory, _databaseName),
       options: OpenDatabaseOptions(
-        version: 2,
+        version: 3,
         onCreate: (db, _) async {
           await db.execute('''
             CREATE TABLE demo_accounts (
               id INTEGER PRIMARY KEY,
               name TEXT NOT NULL,
               email TEXT NOT NULL UNIQUE,
-              role TEXT NOT NULL
+              role TEXT NOT NULL,
+              password_salt TEXT NOT NULL,
+              password_hash TEXT NOT NULL
             )
           ''');
           await db.execute('''
@@ -67,6 +75,14 @@ class SqliteTeamlyLocalDatabase implements TeamlyLocalDatabase {
         },
         onUpgrade: (db, oldVersion, _) async {
           if (oldVersion < 2) await _createLocalAccountsTable(db);
+          if (oldVersion < 3) {
+            await db.execute(
+              "ALTER TABLE demo_accounts ADD COLUMN password_salt TEXT NOT NULL DEFAULT ''",
+            );
+            await db.execute(
+              "ALTER TABLE demo_accounts ADD COLUMN password_hash TEXT NOT NULL DEFAULT ''",
+            );
+          }
         },
         onOpen: (db) async {
           await db.insert(
@@ -76,8 +92,19 @@ class SqliteTeamlyLocalDatabase implements TeamlyLocalDatabase {
               'name': 'Nahda Fauziah Chaidir',
               'email': 'nafaucha@gmail.com',
               'role': 'Frontend Developer',
+              'password_salt': _memberDemoSalt,
+              'password_hash': _memberDemoHash,
             },
             conflictAlgorithm: ConflictAlgorithm.ignore,
+          );
+          await db.update(
+            'demo_accounts',
+            {
+              'password_salt': _memberDemoSalt,
+              'password_hash': _memberDemoHash,
+            },
+            where: 'email = ?',
+            whereArgs: ['nafaucha@gmail.com'],
           );
           await db.insert(
             'demo_accounts',
@@ -86,8 +113,19 @@ class SqliteTeamlyLocalDatabase implements TeamlyLocalDatabase {
               'name': 'Admin Teamly',
               'email': 'admin@teamly.com',
               'role': 'Project Manager',
+              'password_salt': _managerDemoSalt,
+              'password_hash': _managerDemoHash,
             },
             conflictAlgorithm: ConflictAlgorithm.ignore,
+          );
+          await db.update(
+            'demo_accounts',
+            {
+              'password_salt': _managerDemoSalt,
+              'password_hash': _managerDemoHash,
+            },
+            where: 'email = ?',
+            whereArgs: ['admin@teamly.com'],
           );
         },
       ),
@@ -112,11 +150,42 @@ class SqliteTeamlyLocalDatabase implements TeamlyLocalDatabase {
     String email,
     String password,
   ) async {
+    return _authenticateAccount(
+      table: 'local_accounts',
+      email: email,
+      password: password,
+    );
+  }
+
+  @override
+  Future<UserModel?> authenticateDemoAccount(
+    String email,
+    String password,
+  ) async {
+    return _authenticateAccount(
+      table: 'demo_accounts',
+      email: email,
+      password: password,
+    );
+  }
+
+  Future<UserModel?> _authenticateAccount({
+    required String table,
+    required String email,
+    required String password,
+  }) async {
     final normalizedEmail = email.trim().toLowerCase();
     final db = await _db;
     final rows = await db.query(
-      'local_accounts',
-      columns: ['id', 'name', 'email', 'role', 'password_salt', 'password_hash'],
+      table,
+      columns: [
+        'id',
+        'name',
+        'email',
+        'role',
+        'password_salt',
+        'password_hash'
+      ],
       where: 'email = ?',
       whereArgs: [normalizedEmail],
       limit: 1,

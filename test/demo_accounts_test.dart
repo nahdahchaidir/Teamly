@@ -75,6 +75,14 @@ void main() {
       'upgrade-test-password',
     );
     expect(authenticated?.id, user.id);
+    expect(
+      (await database.authenticateDemoAccount(
+        'admin@teamly.com',
+        'admin123',
+      ))
+          ?.role,
+      'Project Manager',
+    );
   });
 
   test('SQLite seeds demo accounts with manager/member roles and persists data',
@@ -96,6 +104,26 @@ void main() {
     expect(member?.role, 'Frontend Developer');
     expect(manager?.id, 2);
     expect(manager?.role, 'Project Manager');
+    expect(
+      (await database.authenticateDemoAccount(
+        'nafaucha@gmail.com',
+        'nahda2017',
+      ))
+          ?.id,
+      1,
+    );
+    expect(
+      (await database.authenticateDemoAccount(
+        'admin@teamly.com',
+        'admin123',
+      ))
+          ?.id,
+      2,
+    );
+    expect(
+      await database.authenticateDemoAccount('admin@teamly.com', 'wrong'),
+      isNull,
+    );
 
     await database.saveDemoWorkspace({
       'projects': ['persisted']
@@ -126,7 +154,7 @@ void main() {
     });
   });
 
-  test('demo credentials only fall back when the backend is unavailable',
+  test('demo accounts authenticate locally without contacting the backend',
       () async {
     final directory = await Directory.systemTemp.createTemp('teamly-auth-test');
     final database = SqliteTeamlyLocalDatabase(
@@ -154,20 +182,18 @@ void main() {
       api,
       storage,
       localDatabase: database,
-      demoManagerPassword: 'manager-test-password',
-      demoMemberPassword: 'member-test-password',
     );
 
     final manager = await repository.loginWithOfflineDemoFallback(
       email: 'admin@teamly.com',
-      password: 'manager-test-password',
+      password: 'admin123',
     );
     expect(manager.user.role, 'Project Manager');
     expect(manager.token, 'local_demo_2');
 
     final member = await repository.loginWithOfflineDemoFallback(
       email: 'nafaucha@gmail.com',
-      password: 'member-test-password',
+      password: 'nahda2017',
     );
     expect(member.user.role, 'Frontend Developer');
     expect(member.token, 'local_demo_1');
@@ -204,32 +230,29 @@ void main() {
 
     final unauthorizedApi = ApiClient(tokenStorage: storage)
       ..dio.interceptors.add(
-        InterceptorsWrapper(
-          onRequest: (options, handler) => handler.reject(
-            DioException(
-              requestOptions: options,
-              response: Response(
-                requestOptions: options,
-                statusCode: 401,
+            InterceptorsWrapper(
+              onRequest: (options, handler) => handler.reject(
+                DioException(
+                  requestOptions: options,
+                  response: Response(
+                    requestOptions: options,
+                    statusCode: 401,
+                  ),
+                  type: DioExceptionType.badResponse,
+                ),
               ),
-              type: DioExceptionType.badResponse,
             ),
-          ),
-        ),
-      );
+          );
     final unauthorizedRepository = AuthRepository(
       unauthorizedApi,
       storage,
       localDatabase: database,
-      demoManagerPassword: 'manager-test-password',
-      demoMemberPassword: 'member-test-password',
     );
-    await expectLater(
-      unauthorizedRepository.loginWithOfflineDemoFallback(
-        email: 'admin@teamly.com',
-        password: 'manager-test-password',
-      ),
-      throwsA(isA<DioException>()),
+    final loggedInWithoutBackend =
+        await unauthorizedRepository.loginWithOfflineDemoFallback(
+      email: 'admin@teamly.com',
+      password: 'admin123',
     );
+    expect(loggedInWithoutBackend.user.id, 2);
   });
 }

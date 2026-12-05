@@ -37,7 +37,8 @@ void main() {
 
   test('demo workspace changes persist when switching between demo accounts',
       () async {
-    final directory = await Directory.systemTemp.createTemp('teamly-state-test');
+    final directory =
+        await Directory.systemTemp.createTemp('teamly-state-test');
     final database = SqliteTeamlyLocalDatabase(
       factory: databaseFactoryFfi,
       databasePathProvider: () async => directory.path,
@@ -63,12 +64,10 @@ void main() {
       ApiClient(tokenStorage: storage),
       storage,
       localDatabase: database,
-      demoManagerPassword: 'manager-test-password',
-      demoMemberPassword: 'member-test-password',
     );
     final manager = await auth.loginDemo(
       email: 'admin@teamly.com',
-      password: 'manager-test-password',
+      password: 'admin123',
     );
     final notifier = container.read(teamlyProvider.notifier);
     await notifier.setAuthenticatedSession(manager.token, manager.user);
@@ -78,7 +77,7 @@ void main() {
         .updateTask(initialTask.copyWith(title: 'Task title saved by manager'));
     final member = await auth.loginDemo(
       email: 'nafaucha@gmail.com',
-      password: 'member-test-password',
+      password: 'nahda2017',
     );
     await notifier.setAuthenticatedSession(member.token, member.user);
 
@@ -118,10 +117,7 @@ void main() {
     );
     await notifier.setAuthenticatedSession(localToken, localAccount);
     expect(
-      container
-          .read(teamlyProvider)
-          .projects
-          .map((project) => project.name),
+      container.read(teamlyProvider).projects.map((project) => project.name),
       contains('Local SQLite Project'),
     );
   });
