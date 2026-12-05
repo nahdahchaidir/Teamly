@@ -1,4 +1,4 @@
-# Teamly Flutter 🚀
+# Teamly Flutter
 
 > **Platform Kolaborasi & Manajemen Tugas Kelompok Mahasiswa Berbasis AI Dilengkapi Generator Ide Cerdas, Papan Kanban Terintegrasi Email Gmail, Ruang Chat Feedback, dan Dukungan Mobile Android Native.**
 
@@ -6,7 +6,7 @@ Teamly dirancang khusus untuk membantu mahasiswa dalam merumuskan konsep tugas k
 
 ## ✨ Fitur Unggulan
 
-### 1. 💡 Temukan Ide (AI Project Generator)
+### 1. Temukan Ide (AI Project Generator)
 
 Generator ide membantu kelompok yang belum menentukan topik atau ruang lingkup tugas. Alur terpandu mengumpulkan konteks proyek agar rekomendasi lebih relevan dengan kebutuhan tim.
 
@@ -17,7 +17,7 @@ Generator ide membantu kelompok yang belum menentukan topik atau ruang lingkup t
 
 Pemrosesan AI dilakukan melalui backend Teamly; aplikasi mobile tidak menyimpan API key Gemini.
 
-### 2. 📊 Dashboard Proyek dan Analitik
+### 2. Dashboard Proyek dan Analitik
 
 Dashboard menyajikan ringkasan pekerjaan dalam workspace agar tim dapat memahami progres tanpa harus membuka setiap tugas satu per satu.
 
@@ -26,7 +26,7 @@ Dashboard menyajikan ringkasan pekerjaan dalam workspace agar tim dapat memahami
 - **Analitik beban kerja** berdasarkan jam kerja dan jumlah tugas aktif setiap anggota.
 - **Insight berbantuan AI** untuk membantu mengevaluasi risiko jadwal dan kebutuhan project.
 
-### 3. 📋 Papan Tugas Kanban dan Feedback
+### 3. Papan Tugas Kanban dan Feedback
 
 Papan Kanban membantu anggota mengikuti perjalanan tugas dari awal sampai selesai. Teamly menyediakan empat status: **To Do**, **In Progress**, **In Review**, dan **Done**.
 
@@ -47,17 +47,17 @@ Fitur kolaborasi membantu mengelola anggota dan peran di setiap project, dengan 
 - **Undangan project melalui email** jika layanan email backend telah dikonfigurasi.
 - **Sinkronisasi akun dan anggota** melalui backend Teamly agar project dapat digunakan bersama.
 
-### 5. 🤖 Teamly AI Coach
+### 5. Teamly AI Coach
 
 AI Coach menyediakan ruang konsultasi untuk membantu tim memikirkan langkah berikutnya, misalnya menganalisis risiko deadline, menyusun pembagian laporan, atau mengevaluasi beban kerja.
 
 Fitur ini memerlukan koneksi ke backend FastAPI dan konfigurasi layanan AI di sisi server.
 
-## 📱 Aplikasi mobile dalam repository ini
+## Aplikasi mobile dalam repository ini
 
 Repository ini berisi aplikasi klien Flutter, bukan kode backend. Aplikasi menyediakan alur autentikasi, workspace project, dashboard, generator ide, Kanban tugas, kolaborasi tim, dan AI Coach. Akun serta workspace demo/lokal disimpan di perangkat; data lokal tidak otomatis tersinkron ke perangkat lain.
 
-## 🧩 Arsitektur
+## Arsitektur
 
 ```text
 Layar Flutter
@@ -79,7 +79,7 @@ SQLite lokal                 Secure token storage
 | `lib/shared/` | Model data dan widget yang digunakan lintas fitur |
 | `test/` | Pengujian widget dan alur fitur |
 
-## 🛠️ Teknologi
+## Teknologi
 
 | Area | Teknologi |
 |---|---|
@@ -95,7 +95,7 @@ SQLite lokal                 Secure token storage
 
 Backend dijalankan secara terpisah. Detail setup backend, konfigurasi layanan, dan ringkasan endpoint tersedia di [README branch `Teamly`](https://github.com/nahdahchaidir/Teamly/blob/Teamly/README.md).
 
-## 🚀 Menjalankan aplikasi
+## Menjalankan aplikasi
 
 ### Prasyarat
 
@@ -125,7 +125,7 @@ flutter run --dart-define=API_BASE_URL=http://ALAMAT-BACKEND:8000
 
 Pada perangkat Android fisik, gunakan alamat IP komputer yang menjalankan backend dan pastikan keduanya berada di jaringan yang sama. Untuk informasi akun dan batasan demo lokal, lihat [panduan akun demo offline](docs/offline-demo-accounts.md).
 
-## 📦 Build dan pengujian
+## Build dan pengujian
 
 Build APK Android:
 
@@ -141,10 +141,10 @@ Jalankan pengujian:
 flutter test
 ```
 
-## 🔐 Keamanan
+## Keamanan
 
 Atur alamat API melalui `API_BASE_URL`. Jangan menanamkan kata sandi, API key Gemini, atau kredensial Gmail SMTP ke aplikasi mobile. Simpan konfigurasi rahasia di backend Teamly.
 
-## 👥 Tim pengembang
+## Tim pengembang
 
-Dikembangkan oleh **Kelompok 6 — Kelas C Pemrograman Mobile** sebagai aplikasi mobile untuk kolaborasi dan manajemen tugas kelompok.
+Dikembangkan oleh **Nahdah Fauziah Chaidir** sebagai aplikasi mobile untuk kolaborasi dan manajemen tugas kelompok.
